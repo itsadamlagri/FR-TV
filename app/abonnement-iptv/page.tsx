@@ -3,8 +3,8 @@
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
-import { CONSTANTS } from '@/lib/seo';
+import { useState } from 'react';
+import { CONSTANTS, WHATSAPP_TRIAL_URL } from '@/lib/seo';
 import {
   PlayCircle,
   ShieldCheck,
@@ -26,14 +26,7 @@ import {
   Link2,
 } from 'lucide-react';
 import { FadeIn, FadeInStagger, FadeInItem } from '../components/AnimatedSection';
-
-const PricingSection = dynamic(() => import('../components/PricingSection'), {
-  loading: () => (
-    <div className="min-h-[600px] flex items-center justify-center">
-      <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#0055A4] border-t-transparent" />
-    </div>
-  ),
-});
+import PricingSection from '../components/PricingSection';
 
 const PartnerSlider = dynamic(() => import('../components/PartnerSlider'), {
   loading: () => <div className="h-32 bg-transparent max-w-7xl mx-auto" />,
@@ -98,12 +91,6 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 }
 
 export default function AbonnementIPTVPage() {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
   return (
     <div className="flex flex-col min-h-screen bg-[#0A1B33] text-[#FFFFFF] overflow-hidden">
 
@@ -149,12 +136,14 @@ export default function AbonnementIPTVPage() {
             >
               Choisir mon abonnement
             </Link>
-            <Link
-              href="/essai-gratuit"
+            <a
+              href={WHATSAPP_TRIAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-full sm:w-auto text-center whitespace-nowrap py-3.5 px-8 rounded-full bg-[#EF4135] text-[#FFFFFF] font-black text-sm hover:bg-[#D63528] transition-all hover:scale-105 uppercase tracking-wider flex items-center justify-center gap-2 shrink-0 shadow-lg shadow-[#EF4135]/40"
             >
               <PlayCircle className="w-5 h-5 text-[#FFFFFF] shrink-0" /> Essai gratuit
-            </Link>
+            </a>
           </div>
 
           <div className="mt-12 flex flex-wrap justify-center gap-6 text-xs md:text-sm text-[#FFFFFF] font-bold uppercase tracking-widest bg-[#122A4D]/70 backdrop-blur-md px-8 py-4 rounded-3xl border border-[#1E3A5F] shadow-2xl">
@@ -453,8 +442,8 @@ export default function AbonnementIPTVPage() {
 
 
       {/* SECTION TARIFICATION */}
-      <div className="min-h-[600px] bg-[#0A1B33]" id="pricing-section">
-        {isMounted ? <PricingSection /> : <div className="h-[600px] bg-transparent" />}
+      <div className="min-h-[600px] bg-[#0A1B33]">
+        <PricingSection />
       </div>
 
 
@@ -570,7 +559,7 @@ export default function AbonnementIPTVPage() {
 
       {/* PARTNER SLIDER */}
       <div className="min-h-[128px] bg-[#0A1B33]">
-        {isMounted ? <PartnerSlider /> : <div className="h-32 bg-transparent" />}
+        <PartnerSlider />
       </div>
 
 
@@ -587,20 +576,12 @@ export default function AbonnementIPTVPage() {
             </p>
           </div>
         </FadeIn>
-        {isMounted ? (
-          <MovieSlider />
-        ) : (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-7xl mx-auto px-4">
-            {[...Array(4)].map((_, i) => (
-              <div key={i} className="aspect-[2/3] bg-[#122A4D] rounded-2xl" />
-            ))}
-          </div>
-        )}
+        <MovieSlider />
       </section>
 
       {/* CARTE MONDIALE DES SERVEURS */}
       <div className="min-h-[400px] bg-[#0E2444]">
-        {isMounted ? <GlobalServerMap /> : <div className="h-[400px] bg-transparent" />}
+        <GlobalServerMap />
       </div>
 
       {/* FAQ */}
@@ -715,12 +696,14 @@ export default function AbonnementIPTVPage() {
                 >
                   Choisir ma formule d’abonnement
                 </Link>
-                <Link
-                  href="/essai-gratuit"
+                <a
+                  href={WHATSAPP_TRIAL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full sm:w-auto text-center whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-[#EF4135]/40 bg-[#FFFFFF] px-8 py-4 text-xs sm:text-sm font-black uppercase tracking-widest text-[#EF4135] hover:bg-[#EF4135] hover:text-[#FFFFFF] transition-all hover:scale-105 shrink-0 shadow-sm"
                 >
                   <PlayCircle className="h-4 w-4 shrink-0" /> Essai gratuit 24h
-                </Link>
+                </a>
               </div>
 
               <p className="mt-8 text-[11px] sm:text-xs font-black text-[#0055A4] uppercase tracking-wider">

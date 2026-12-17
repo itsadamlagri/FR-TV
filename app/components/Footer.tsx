@@ -90,6 +90,9 @@ const flags = [
 // ---------------------------------------------------------------------------
 const navigationLinks = [
   { name: 'Accueil', href: '/' },
+  { name: 'Abonnement IPTV en France', href: '/abonnement-iptv' },
+  { name: 'IPTV France en 4K', href: '/iptv-france' },
+  { name: 'Meilleur IPTV en France', href: '/meilleur-iptv' },
   { name: 'Tarifs et formules', href: '/tarifs' },
   { name: 'Guide d’installation', href: '/installation' },
   { name: 'Avis clients', href: '/avis' },
@@ -211,12 +214,12 @@ export default function Footer() {
             <h3 className="text-[#FFFFFF] font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#0055A4] pb-1 inline-block">
               Navigation
             </h3>
-            <ul className="space-y-3 text-sm font-bold">
+            <ul className="space-y-2 text-sm font-bold">
               {navigationLinks.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-[#FFFFFF]/80 hover:text-[#FFCD00] transition-colors"
+                    className="text-[#FFFFFF]/80 hover:text-[#FFCD00] transition-colors inline-block py-0.5"
                   >
                     {link.name}
                   </Link>
@@ -230,12 +233,12 @@ export default function Footer() {
             <h3 className="text-[#FFFFFF] font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#0055A4] pb-1 inline-block">
               Chaînes incluses
             </h3>
-            <ul className="space-y-3 text-sm font-bold">
+            <ul className="space-y-2 text-sm font-bold">
               {channelsData.map((category) => (
                 <li key={category.slug}>
                   <Link
                     href={`/chaines/${category.slug}`}
-                    className="text-[#FFFFFF]/80 hover:text-[#FFCD00] transition-colors block"
+                    className="text-[#FFFFFF]/80 hover:text-[#FFCD00] transition-colors block py-0.5"
                   >
                     {category.name.replace(/\s*\([^)]*\)/g, "")}
                   </Link>
@@ -249,12 +252,12 @@ export default function Footer() {
             <h3 className="text-[#FFFFFF] font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#0055A4] pb-1 inline-block">
               Légal
             </h3>
-            <ul className="space-y-3 text-sm font-bold">
+            <ul className="space-y-2 text-sm font-bold">
               {legalLinks.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-[#FFFFFF]/80 hover:text-[#FFCD00] transition-colors"
+                    className="text-[#FFFFFF]/80 hover:text-[#FFCD00] transition-colors inline-block py-0.5"
                   >
                     {link.name}
                   </Link>
@@ -271,8 +274,8 @@ export default function Footer() {
       <div className="relative border-t border-[#1E3A5F] py-6 px-6 lg:px-12 shadow-lg z-20 bg-[#122A4D]">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
           {/* Copyright */}
-          <p className="text-base md:text-sm font-extrabold text-[#FFFFFF] tracking-wide text-center md:text-left drop-shadow-sm">
-            © {new Date().getFullYear()} <span className="text-[#FFCD00]">Abonnement IPTV</span>. Tous droits réservés.
+          <p suppressHydrationWarning className="text-base md:text-sm font-extrabold text-[#FFFFFF] tracking-wide text-center md:text-left drop-shadow-sm">
+            © {new Date().getFullYear()} <span className="text-[#FFCD00]">{CONSTANTS.BRAND_NAME}</span>. Tous droits réservés.
           </p>
 
           {/* Cartes de paiement */}

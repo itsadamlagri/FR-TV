@@ -4,7 +4,7 @@ import './globals.css';
 import Header from './components/Header';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import Footer from './components/Footer';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, selfAlternates, clampTitle } from '@/lib/seo';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import Loading from './components/loading';
 
@@ -28,9 +28,6 @@ const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
 // ---------------------------------------------------------------------------
 // FONCTIONS UTILITAIRES SEO
 // ---------------------------------------------------------------------------
-const clampTitle = (s: string, max = 60): string =>
-  s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
-
 const clampDescription = (s: string, max = 160): string =>
   s.length <= max ? s : s.slice(0, max - 3).trimEnd() + '...';
 
@@ -67,7 +64,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SEO_TITLE,
-    template: `%s | Abonnement IPTV`,
+    template: `%s | ${CONSTANTS.BRAND_NAME}`,
   },
   description: SEO_DESCRIPTION,
   authors: [{ name: CONSTANTS.BRAND_NAME }],
@@ -89,21 +86,12 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: './',
-    languages: {
-      'fr-FR': SITE_URL,
-      'fr-BE': SITE_URL,
-      'fr-CH': SITE_URL,
-      'fr-CA': SITE_URL,
-      'x-default': SITE_URL,
-    },
-  },
+  alternates: selfAlternates('./'),
   openGraph: {
     title: SEO_OG_TITLE,
     description: SEO_OG_DESCRIPTION,
     url: SITE_URL,
-    siteName: 'Abonnement IPTV',
+    siteName: CONSTANTS.BRAND_NAME,
     locale: 'fr_FR',
     type: 'website',
     images: [
@@ -154,7 +142,7 @@ export const metadata: Metadata = {
   manifest: '/img/favicons/site.webmanifest',
   appleWebApp: {
     capable: true,
-    title: 'Abonnement IPTV',
+    title: CONSTANTS.BRAND_NAME,
     statusBarStyle: 'black-translucent',
   },
   other: {
@@ -206,17 +194,16 @@ const OrganizationSchema = () => (
         name: CONSTANTS.BRAND_NAME,
         alternateName: `${CONSTANTS.BRAND_NAME} Streaming`,
         url: SITE_URL,
-        logo: `${SITE_URL}/img/iptv-logo.webp`,
+        logo: `${SITE_URL}/img/logo.png`,
         image: `${SITE_URL}/img/structer.webp`,
         description: `${CONSTANTS.BRAND_NAME} est un fournisseur IPTV de confiance en France proposant plus de 36 000 chaînes en direct et 120 000 films et séries en 4K Ultra HD. Activation instantanée par e-mail, essai gratuit disponible et tarifs en euros (€) sans engagement.`,
         contactPoint: {
           '@type': 'ContactPoint',
           telephone: CONSTANTS.CONTACT.phone,
-          email: CONSTANTS.CONTACT.email,
+          url: CONSTANTS.CONTACT.whatsappUrl,
           contactType: 'customer service',
           availableLanguage: ['French'],
           areaServed: 'FR',
-          contactOption: 'TollFree',
         },
         sameAs: [
           CONSTANTS.SOCIALS.twitter,

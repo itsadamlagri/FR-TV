@@ -1,20 +1,18 @@
-// app/pricing/layout.tsx
+// app/tarifs/layout.tsx
 import type { Metadata } from 'next';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, selfAlternates, clampTitle, MERCHANT_RETURN_POLICY } from '@/lib/seo';
+import { AGGREGATE_RATING } from '@/lib/reviews';
 
 // ---------------------------------------------------------------------------
 // FONCTIONS UTILITAIRES SEO — limites de caractères
 // ---------------------------------------------------------------------------
-const clampTitle = (s: string, max = 60): string =>
-  s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
-
 const clampDescription = (s: string, max = 160): string =>
   s.length <= max ? s : s.slice(0, max - 3).trimEnd() + '...';
 
 // CONSTANTES SEO
 const SITE_URL = CONSTANTS.SITE_URL;
 const BRAND = CONSTANTS.BRAND_NAME;
-const PAGE_URL = `${SITE_URL}/pricing`;
+const PAGE_URL = `${SITE_URL}/tarifs`;
 
 // ---------------------------------------------------------------------------
 // CHAÎNES SEO — France / EUR
@@ -55,21 +53,12 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: PAGE_URL,
-    languages: {
-      'fr-FR': PAGE_URL,
-      'fr-BE': PAGE_URL,
-      'fr-CH': PAGE_URL,
-      'fr-CA': PAGE_URL,
-      'x-default': PAGE_URL,
-    },
-  },
+  alternates: selfAlternates(PAGE_URL),
   openGraph: {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     url: PAGE_URL,
-    siteName: 'Abonnement IPTV',
+    siteName: BRAND,
     locale: CONSTANTS.LOCALE,
     type: 'website',
     images: [
@@ -143,11 +132,7 @@ const PricingPageSchema = () => {
         },
       },
     },
-    hasMerchantReturnPolicy: {
-      '@type': 'MerchantReturnPolicy',
-      applicableCountry: 'FR',
-      returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
-    },
+    hasMerchantReturnPolicy: MERCHANT_RETURN_POLICY,
   };
 
   const jsonLd = {
@@ -159,17 +144,15 @@ const PricingPageSchema = () => {
         name: BRAND,
         alternateName: `${BRAND} Streaming`,
         url: SITE_URL,
-        logo: `${SITE_URL}/img/iptv-logo.webp`,
-        email: CONSTANTS.CONTACT?.email || '',
+        logo: `${SITE_URL}/img/logo.png`,
         telephone: CONSTANTS.CONTACT?.phone || '',
         contactPoint: {
           '@type': 'ContactPoint',
           telephone: CONSTANTS.CONTACT?.phone || '',
-          email: CONSTANTS.CONTACT?.email || '',
+          url: CONSTANTS.CONTACT.whatsappUrl,
           contactType: 'customer service',
           availableLanguage: ['French'],
           areaServed: 'FR',
-          contactOption: 'https://schema.org/TollFree',
         },
         sameAs: Object.values(CONSTANTS.SOCIALS ?? {}),
       },
@@ -189,13 +172,7 @@ const PricingPageSchema = () => {
         },
         sku: 'ABONNEMENT-IPTV-FR-TARIFS',
         category: 'Service de streaming',
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.9',
-          reviewCount: '1055',
-          bestRating: '5',
-          worstRating: '1',
-        },
+        aggregateRating: AGGREGATE_RATING,
         offers: [
           {
             '@type': 'Offer',
@@ -423,7 +400,7 @@ export default function PricingLayout({
   return (
     <div className="w-full overflow-x-hidden min-h-screen flex flex-col bg-[#0A1B33] text-[#FFFFFF]">
       <PricingPageSchema />
-      <main className="flex-grow w-full">{children}</main>
+      <div className="flex-grow w-full">{children}</div>
     </div>
   );
 }

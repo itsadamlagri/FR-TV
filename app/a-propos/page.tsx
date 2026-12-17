@@ -364,7 +364,7 @@ export default function AboutPage() {
         <div className="mt-16 pt-8 border-t border-[#1E3A5F] text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[#FFCD00] hover:text-[#FFFFFF] transition-colors font-black text-xs uppercase tracking-widest"
+            className="inline-flex items-center gap-2 text-[#FFCD00] hover:text-[#FFFFFF] transition-colors font-black text-xs uppercase tracking-widest py-1"
           >
             ← Retour à l’accueil
           </Link>
@@ -373,7 +373,7 @@ export default function AboutPage() {
         {/* Copyright */}
         <div className="mt-8 text-center">
           <p className="text-[#FFFFFF]/40 text-xs font-bold">
-            © {new Date().getFullYear()} Abonnement IPTV. Tous droits réservés. Service IPTV en France 🇫🇷
+            © {new Date().getFullYear()} {BRAND}. Tous droits réservés. Service IPTV en France 🇫🇷
           </p>
         </div>
       </div>

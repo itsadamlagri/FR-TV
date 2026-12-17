@@ -78,22 +78,13 @@ export default function PricingSection() {
   const [devices, setDevices] = useState<1 | 2 | 3>(1);
 
   // Tarification FRANCE en EUR (€) — ⚠️ Remplacer par les tarifs réels avant mise en ligne
+  // Le prix mensuel est toujours calculé à partir du total et de la durée
+  const plan = (total: number, months: number) => ({ total, mo: (total / months).toFixed(2) });
+
   const pricing = {
-    1: {
-      3: { total: 29, mo: (29 / 3).toFixed(2) },
-      6: { total: 39, mo: (49 / 6).toFixed(2) },
-      12: { total: 55, mo: (79 / 12).toFixed(2) },
-    },
-    2: {
-      3: { total: 45, mo: (49 / 3).toFixed(2) },
-      6: { total: 60, mo: (79 / 6).toFixed(2) },
-      12: { total: 75, mo: (129 / 12).toFixed(2) },
-    },
-    3: {
-      3: { total: 65, mo: (69 / 3).toFixed(2) },
-      6: { total: 75, mo: (109 / 6).toFixed(2) },
-      12: { total: 99, mo: (179 / 12).toFixed(2) },
-    },
+    1: { 3: plan(29, 3), 6: plan(39, 6), 12: plan(55, 12) },
+    2: { 3: plan(45, 3), 6: plan(60, 6), 12: plan(75, 12) },
+    3: { 3: plan(65, 3), 6: plan(75, 6), 12: plan(99, 12) },
   };
 
   const currentPricing = pricing[devices] || pricing[1];

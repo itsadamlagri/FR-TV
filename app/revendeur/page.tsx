@@ -451,7 +451,7 @@ export default function ResellerPage() {
           <FadeIn>
             <div className="inline-flex items-center gap-2 bg-[#122A4D] px-5 py-2.5 rounded-full mb-8 shadow-lg shadow-[#0055A4]/30 border border-[#FFCD00]/40">
               <BadgeDollarSign className="w-4 h-4 text-[#FFCD00] shrink-0" />
-              <span className="text-[#FFFFFF] font-black text-xs uppercase tracking-widest whitespace-nowrap">
+              <span suppressHydrationWarning className="text-[#FFFFFF] font-black text-xs uppercase tracking-widest whitespace-nowrap">
                 Revendeur IPTV France {YEAR} 🇫🇷
               </span>
             </div>

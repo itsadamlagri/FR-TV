@@ -1,5 +1,6 @@
 'use client';
 
+import { formatDateFr } from '@/lib/date';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -47,17 +48,7 @@ function getReadTime(post: any): number {
 }
 
 function formatDateShort(dateStr: string): string {
-  try {
-    const d = new Date(dateStr);
-    if (isNaN(d.getTime())) return dateStr;
-    return d.toLocaleDateString('fr-FR', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-    });
-  } catch {
-    return dateStr;
-  }
+  return formatDateFr(dateStr, { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 // ---------------------------------------------------------------------------
@@ -214,7 +205,7 @@ export default function ArticleScrollSidebar({
 
             <div className="mt-5 pt-4 border-t border-[#FFFFFF]/20 text-center">
               <Link
-                href="/pricing"
+                href="/tarifs"
                 className="text-xs font-black text-[#FFFFFF] uppercase tracking-wider hover:underline inline-flex items-center gap-1 group"
               >
                 Voir toutes les formules d’abonnement IPTV

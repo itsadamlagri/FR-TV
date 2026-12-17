@@ -32,6 +32,15 @@ export const REVIEW_STATS = {
   ],
 };
 
+// Bloc JSON-LD unique pour toutes les pages : les chiffres viennent de REVIEW_STATS.
+export const AGGREGATE_RATING = {
+  '@type': 'AggregateRating',
+  ratingValue: String(REVIEW_STATS.averageRating),
+  reviewCount: String(REVIEW_STATS.totalReviews),
+  bestRating: '5',
+  worstRating: '1',
+};
+
 // ---------------------------------------------------------------------------
 // AVIS — 20 au total (15 France · 2 Belgique · 2 Canada · 1 Suisse)
 // ---------------------------------------------------------------------------

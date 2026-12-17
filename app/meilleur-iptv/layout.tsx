@@ -1,13 +1,11 @@
 // app/meilleur-iptv/layout.tsx
 import type { Metadata } from 'next';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, selfAlternates, clampTitle } from '@/lib/seo';
+import { AGGREGATE_RATING } from '@/lib/reviews';
 
 const SITE_URL = CONSTANTS.SITE_URL;
 const BRAND = CONSTANTS.BRAND_NAME;
 const PAGE_URL = `${SITE_URL}/meilleur-iptv`;
-
-const clampTitle = (s: string, max = 60): string =>
-  s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
 
 const clampDescription = (s: string, max = 158): string =>
   s.length <= max ? s : s.slice(0, max - 3).trimEnd() + '...';
@@ -44,21 +42,12 @@ export const metadata: Metadata = {
   authors: [{ name: BRAND }],
   creator: BRAND,
   publisher: BRAND,
-  alternates: {
-    canonical: PAGE_URL,
-    languages: {
-      'fr-FR': PAGE_URL,
-      'fr-BE': PAGE_URL,
-      'fr-CH': PAGE_URL,
-      'fr-CA': PAGE_URL,
-      'x-default': PAGE_URL,
-    },
-  },
+  alternates: selfAlternates(PAGE_URL),
   openGraph: {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     url: PAGE_URL,
-    siteName: 'Abonnement IPTV',
+    siteName: BRAND,
     locale: 'fr_FR',
     type: 'website',
     images: [
@@ -102,17 +91,16 @@ const MeilleurIPTVSchema = () => {
         name: BRAND,
         alternateName: `${BRAND} Streaming`,
         url: SITE_URL,
-        logo: `${SITE_URL}/img/iptv-logo.webp`,
+        logo: `${SITE_URL}/img/logo.png`,
         image: `${SITE_URL}/img/structer.webp`,
         description: `${BRAND} est un fournisseur IPTV de confiance en France avec plus de 36 000 chaînes en direct et 120 000 films et séries en 4K Ultra HD.`,
         contactPoint: {
           '@type': 'ContactPoint',
           telephone: CONSTANTS.CONTACT.phone,
-          email: CONSTANTS.CONTACT.email,
+          url: CONSTANTS.CONTACT.whatsappUrl,
           contactType: 'customer service',
           availableLanguage: ['French'],
           areaServed: 'FR',
-          contactOption: 'https://schema.org/TollFree',
         },
         sameAs: [
           CONSTANTS.SOCIALS.twitter,
@@ -157,13 +145,7 @@ const MeilleurIPTVSchema = () => {
         description: `Le meilleur IPTV en France. Plus de 36 000 chaînes en direct et 120 000 films et séries en 4K Ultra HD. Installation guidée sur WhatsApp, essai gratuit disponible, tarifs en euros (€) sans engagement.`,
         image: `${SITE_URL}/img/structer.webp`,
         brand: { '@type': 'Brand', name: BRAND },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.9',
-          reviewCount: '1255',
-          bestRating: '5',
-          worstRating: '1',
-        },
+        aggregateRating: AGGREGATE_RATING,
         offers: [
           {
             '@type': 'Offer',
@@ -308,7 +290,7 @@ export default function MeilleurIPTVLayout({
   return (
     <div className="w-full overflow-x-hidden min-h-screen flex flex-col bg-[#0A1B33] text-[#FFFFFF]">
       <MeilleurIPTVSchema />
-      <main className="flex-grow w-full">{children}</main>
+      <div className="flex-grow w-full">{children}</div>
     </div>
   );
 }

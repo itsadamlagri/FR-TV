@@ -14,3 +14,48 @@
 .animate-fadeIn {
   animation: fadeIn 0.3s ease-out;
 }
+
+/* Animations d’entrée (FadeIn / FadeInStagger / FadeInItem) */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal {
+  animation: reveal-up 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) backwards;
+}
+
+.reveal-item {
+  animation: reveal-up 0.6s cubic-bezier(0.21, 0.47, 0.32, 0.98) backwards;
+}
+.reveal-item:nth-child(2) { animation-delay: 0.15s; }
+.reveal-item:nth-child(3) { animation-delay: 0.30s; }
+.reveal-item:nth-child(4) { animation-delay: 0.45s; }
+.reveal-item:nth-child(5) { animation-delay: 0.60s; }
+.reveal-item:nth-child(6) { animation-delay: 0.75s; }
+.reveal-item:nth-child(7) { animation-delay: 0.90s; }
+.reveal-item:nth-child(8) { animation-delay: 1.05s; }
+.reveal-item:nth-child(9) { animation-delay: 1.20s; }
+.reveal-item:nth-child(10) { animation-delay: 1.35s; }
+.reveal-item:nth-child(11) { animation-delay: 1.50s; }
+.reveal-item:nth-child(12) { animation-delay: 1.65s; }
+
+.reveal[data-reveal="waiting"],
+[data-reveal="waiting"] .reveal-item {
+  animation: none;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-item {
+    animation: none;
+  }
+}

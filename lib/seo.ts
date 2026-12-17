@@ -5,7 +5,7 @@ import { Metadata } from 'next';
 // CORE BRAND & DOMAIN CONFIGURATION (FRANCE)
 // ---------------------------------------------------------------------------
 const DOMAIN = 'abonneiptv.org';
-const BRAND_NAME = 'Abonné IPTV';
+const BRAND_NAME = 'Abonnement IPTV';
 const SITE_URL = `https://${DOMAIN}`;
 
 // Focus keywords (priority order)
@@ -20,6 +20,10 @@ const CURRENCY = 'EUR';
 
 // Stable Organization @id used to link brand entities across JSON-LD blocks
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
+// Numéro vers lequel redirige le lien WhatsApp ci-dessous (support-tv.online → wa.me/212723870095).
+// Source unique : à mettre à jour si la redirection change.
+const WHATSAPP_NUMBER = '+212 723 870095';
 
 // ---------------------------------------------------------------------------
 // EXPORTED CONSTANTS
@@ -68,10 +72,9 @@ export const CONSTANTS = {
 
   // Business Contact Details
   CONTACT: {
-    email: 'support@aboiptv.org',
-    phone: '+33 0 00 00 00 00', // ⚠️ Replace with your real French number
-    whatsapp: '+33 0 00 00 00 00', // ⚠️ Replace with your real WhatsApp number
-    whatsappUrl: 'https://support-tv.online', // ⚠️ Replace with your real wa.me link
+    phone: WHATSAPP_NUMBER,
+    whatsapp: WHATSAPP_NUMBER,
+    whatsappUrl: 'https://support-tv.online',
     supportHours: 'Assistance client 24/7 par e-mail et chat en direct',
   },
 
@@ -115,6 +118,57 @@ export const CONSTANTS = {
   ],
 };
 
+// Lien WhatsApp de demande d’essai gratuit
+export const WHATSAPP_TRIAL_URL = `${CONSTANTS.CONTACT.whatsappUrl}?text=${encodeURIComponent(
+  'Bonjour, je souhaite demander un essai gratuit pour tester la qualité de streaming 4K et la liste des chaînes sur mon appareil avant de m’abonner.'
+)}`;
+
+// ---------------------------------------------------------------------------
+// POLITIQUE D’INDEXATION — lue par les métadonnées et par le sitemap
+// true = indexable et présente dans le sitemap. Les catégories de chaînes et les
+// articles de blog sont toujours indexables (ajoutés par app/sitemap.ts).
+// ---------------------------------------------------------------------------
+export const STATIC_ROUTES: Record<string, boolean> = {
+  '/': true,
+  '/tarifs': true,
+  '/installation': true,
+  '/abonnement-iptv': true,
+  '/meilleur-iptv': true,
+  '/iptv-france': true,
+  '/revendeur': true,
+  '/avis': true,
+  '/faq': true,
+  '/blog': true,
+  '/assistance': true,
+  '/a-propos': true,
+  '/conditions': false,
+  '/confidentialite': false,
+  '/remboursement': false,
+  '/dmca': false,
+};
+
+// Une URL = un canonical auto-référent et une seule entrée hreflang (tout public francophone)
+export const selfAlternates = (url: string) => ({
+  canonical: url,
+  languages: { fr: url },
+});
+
+// Titre limité à `max` caractères, coupé entre deux mots
+export const clampTitle = (s: string, max = 60): string => {
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s|,:;&–-]+$/, '') + '…';
+};
+
+// Reprend la garantie publiée sur /remboursement ; le lien fait foi
+export const MERCHANT_RETURN_POLICY = {
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: ADDRESS_COUNTRY,
+  merchantReturnLink: `${SITE_URL}/remboursement`,
+  description:
+    'Garantie qualité de 7 jours : remboursement intégral uniquement pour un problème technique vérifié de notre infrastructure serveur, signalé par écrit dans les 7 jours calendaires suivant l’achat et non résolu par le support sous 24 heures. Aucun remboursement en cas de changement d’avis.',
+};
+
 // ---------------------------------------------------------------------------
 // SEO METADATA GENERATOR
 // ---------------------------------------------------------------------------
@@ -129,32 +183,26 @@ export const generateSEOMetadata = (
     `Vous cherchez le meilleur abonnement IPTV en France ? Profitez de plus de 20 000 chaînes en direct, de formules IPTV premium et d’un streaming 4K. Essayez dès aujourd’hui !`;
 
   // Enforces strict 50-60 character count for meta titles
-  const defaultTitle = `${pageName} | ${BRAND_NAME} - Meilleur abonnement IPTV`;
-  const formattedTitle =
-    defaultTitle.length > 60 ? defaultTitle.substring(0, 60) : defaultTitle;
+  const brandTitle = `${pageName} | ${BRAND_NAME}`;
+  const formattedTitle = brandTitle.length <= 60 ? brandTitle : clampTitle(pageName);
 
   const fullCanonicalUrl =
     path === '/'
       ? SITE_URL
       : `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
 
+  const indexable = STATIC_ROUTES[path] !== false;
+
   return {
-    title: formattedTitle,
+    title: { absolute: formattedTitle },
     description: defaultDescription,
     keywords: [
       ...CONSTANTS.PRIMARY_KEYWORDS,
       ...CONSTANTS.SECONDARY_KEYWORDS,
     ].join(', '),
     metadataBase: new URL(SITE_URL),
-    alternates: {
-      canonical: fullCanonicalUrl,
-      languages: {
-        'fr-FR': fullCanonicalUrl,
-        'fr-BE': fullCanonicalUrl,
-        'fr-CH': fullCanonicalUrl,
-        'x-default': fullCanonicalUrl,
-      },
-    },
+    // Une page « noindex » garde son canonical mais n’annonce pas de version linguistique
+    alternates: indexable ? selfAlternates(fullCanonicalUrl) : { canonical: fullCanonicalUrl },
     openGraph: {
       title: formattedTitle,
       description: defaultDescription,
@@ -164,10 +212,10 @@ export const generateSEOMetadata = (
       type: 'website',
       images: [
         {
-          url: `${SITE_URL}/img/og-image.webp`,
-          width: 1200,
-          height: 630,
-          alt: `${BRAND_NAME} - ${FOCUS_KEYWORD}`,
+          url: `${SITE_URL}/img/structer.webp`,
+          width: 1254,
+          height: 1254,
+          alt: BRAND_NAME,
         },
       ],
     },
@@ -175,19 +223,21 @@ export const generateSEOMetadata = (
       card: 'summary_large_image',
       title: formattedTitle,
       description: defaultDescription,
-      images: [`${SITE_URL}/img/og-image.webp`],
+      images: [`${SITE_URL}/img/structer.webp`],
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    robots: indexable
+      ? {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-video-preview': -1,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+          },
+        }
+      : { index: false, follow: true },
     authors: [{ name: BRAND_NAME, url: SITE_URL }],
     creator: BRAND_NAME,
     publisher: BRAND_NAME,
@@ -211,7 +261,7 @@ export const generateOrganizationSchema = () => {
     '@id': ORGANIZATION_ID,
     name: BRAND_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/img/iptv-logo.webp`,
+    logo: `${SITE_URL}/img/logo.png`,
     description:
       'Fournisseur IPTV français proposant la diffusion de télévision en direct en haute définition, les chaînes françaises, des formules d’abonnement IPTV premium et le streaming sportif en 4K à travers toute la France.',
     address: {
@@ -220,7 +270,7 @@ export const generateOrganizationSchema = () => {
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      email: CONSTANTS.CONTACT.email,
+      url: CONSTANTS.CONTACT.whatsappUrl,
       telephone: CONSTANTS.CONTACT.phone,
       contactType: 'customer support',
       areaServed: ADDRESS_COUNTRY,
@@ -236,7 +286,7 @@ export const generateOrganizationSchema = () => {
 
 // ---------------------------------------------------------------------------
 // JSON-LD SCHEMA GENERATOR — Product / Offer
-// NOTE: Reserve strictly for sales or reseller pages. Do NOT use on /setup
+// NOTE: Reserve strictly for sales or reseller pages. Do NOT use on /installation
 // or other informational/guide pages.
 // ---------------------------------------------------------------------------
 export const generateProductSchema = (
@@ -259,7 +309,7 @@ export const generateProductSchema = (
       price: price,
       priceCurrency: currency,
       availability: 'https://schema.org/InStock',
-      url: `${SITE_URL}/pricing`,
+      url: `${SITE_URL}/tarifs`,
       seller: {
         '@id': ORGANIZATION_ID,
       },
@@ -281,12 +331,11 @@ export const generateLocalBusinessSchema = () => {
     '@id': `${SITE_URL}/#localbusiness`,
     name: BRAND_NAME,
     url: SITE_URL,
-    image: `${SITE_URL}/img/og-image.webp`,
+    image: `${SITE_URL}/img/structer.webp`,
     description:
       'Service d’abonnement IPTV français offrant la télévision en direct en 4K, le sport et le streaming VOD aux foyers de Paris, Marseille, Lyon, Toulouse et Bordeaux.',
     priceRange: '€€',
     telephone: CONSTANTS.CONTACT.phone,
-    email: CONSTANTS.CONTACT.email,
     address: {
       '@type': 'PostalAddress',
       addressCountry: ADDRESS_COUNTRY,

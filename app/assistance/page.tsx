@@ -465,21 +465,6 @@ export default function SupportPage() {
 
                 <div className="flex items-start gap-4">
                   <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-[#0055A4]/10 flex items-center justify-center">
-                    <Mail className="w-6 h-6 text-[#0055A4]" />
-                  </div>
-                  <div>
-                    <p className="text-[#0A1B33]/50 text-xs uppercase tracking-widest font-black">E-mail</p>
-                    <a
-                      href={`mailto:${CONSTANTS.CONTACT.email}`}
-                      className="text-[#0A1B33] hover:text-[#0055A4] transition-colors text-sm font-bold break-all"
-                    >
-                      {CONSTANTS.CONTACT.email}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-[#0055A4]/10 flex items-center justify-center">
                     <Phone className="w-6 h-6 text-[#0055A4]" />
                   </div>
                   <div>

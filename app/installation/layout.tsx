@@ -1,13 +1,10 @@
 // app/installation/layout.tsx
 import type { Metadata } from 'next';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, selfAlternates, clampTitle } from '@/lib/seo';
 
 // ---------------------------------------------------------------------------
 // FONCTIONS UTILITAIRES SEO
 // ---------------------------------------------------------------------------
-const clampTitle = (s: string, max = 60): string =>
-  s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
-
 const clampDescription = (s: string, max = 160): string =>
   s.length <= max ? s : s.slice(0, max - 3).trimEnd() + '...';
 
@@ -55,21 +52,12 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: PAGE_URL,
-    languages: {
-      'fr-FR': PAGE_URL,
-      'fr-BE': PAGE_URL,
-      'fr-CH': PAGE_URL,
-      'fr-CA': PAGE_URL,
-      'x-default': PAGE_URL,
-    },
-  },
+  alternates: selfAlternates(PAGE_URL),
   openGraph: {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     url: PAGE_URL,
-    siteName: 'Abonnement IPTV',
+    siteName: BRAND,
     locale: CONSTANTS.LOCALE,
     type: 'website',
     images: [
@@ -121,17 +109,15 @@ const SetupPageSchema = () => {
         name: BRAND,
         alternateName: `${BRAND} Streaming`,
         url: SITE_URL,
-        logo: `${SITE_URL}/img/iptv-logo.webp`,
-        email: CONSTANTS.CONTACT?.email || '',
+        logo: `${SITE_URL}/img/logo.png`,
         telephone: CONSTANTS.CONTACT?.phone || '',
         contactPoint: {
           '@type': 'ContactPoint',
           telephone: CONSTANTS.CONTACT?.phone || '',
-          email: CONSTANTS.CONTACT?.email || '',
+          url: CONSTANTS.CONTACT.whatsappUrl,
           contactType: 'customer service',
           availableLanguage: ['French'],
           areaServed: 'FR',
-          contactOption: 'https://schema.org/TollFree',
         },
         sameAs: Object.values(CONSTANTS.SOCIALS ?? {}),
       },
@@ -342,7 +328,7 @@ export default function SetupLayout({
   return (
     <div className="w-full overflow-x-hidden min-h-screen flex flex-col bg-[#0A1B33] text-[#FFFFFF]">
       <SetupPageSchema />
-      <main className="flex-grow w-full">{children}</main>
+      <div className="flex-grow w-full">{children}</div>
     </div>
   );
 }

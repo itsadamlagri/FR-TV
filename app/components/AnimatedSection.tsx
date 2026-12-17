@@ -1,53 +1,63 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { ReactNode } from 'react';
+import { ReactNode, useEffect, useRef } from 'react';
+
+// Le HTML serveur est visible : l’animation d’entrée est en CSS (voir globals.css).
+// Après hydratation, seuls les blocs encore entièrement sous l’écran sont masqués,
+// puis rejouent la même animation quand ils défilent à l’écran.
+function useReveal() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+
+    el.setAttribute('data-reveal', 'waiting');
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.removeAttribute('data-reveal');
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '-50px' },
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      el.removeAttribute('data-reveal');
+    };
+  }, []);
+
+  return ref;
+}
 
 export function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode, delay?: number, className?: string }) {
+  const ref = useReveal();
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.7, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
-      className={className}
-    >
+    <div ref={ref} className={`reveal ${className}`} style={delay ? { animationDelay: `${delay}s` } : undefined}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
 export function FadeInStagger({ children, className = "" }: { children: ReactNode, className?: string }) {
+  const ref = useReveal();
+
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-50px" }}
-      variants={{
-        visible: {
-          transition: {
-            staggerChildren: 0.15,
-          },
-        },
-        hidden: {},
-      }}
-      className={className}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
 export function FadeInItem({ children, className = "" }: { children: ReactNode, className?: string }) {
   return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 0, y: 30 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] } }
-      }}
-      className={className}
-    >
+    <div className={`reveal-item ${className}`}>
       {children}
-    </motion.div>
+    </div>
   );
 }

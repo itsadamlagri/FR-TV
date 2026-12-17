@@ -1,3 +1,4 @@
+import { formatDateFr } from '@/lib/date';
 import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import {
@@ -34,7 +35,7 @@ const PrivacySchema = () => {
         '@type': 'WebPage',
         '@id': `${PAGE_URL}/#webpage`,
         url: PAGE_URL,
-        name: `Politique de confidentialité | Abonnement IPTV`,
+        name: `Politique de confidentialité | ${BRAND}`,
         description: `Politique de confidentialité de notre abonnement IPTV. Comment nous collectons, protégeons et gérons vos données personnelles conformément au RGPD et au CCPA.`,
         inLanguage: 'fr-FR',
         isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -99,7 +100,7 @@ export default function PrivacyPage() {
 
           <p className="text-xs text-[#FFFFFF]/40 mt-4 font-bold uppercase tracking-wider">
             Dernière mise à jour :{' '}
-            {new Date().toLocaleDateString('fr-FR', {
+            {formatDateFr(new Date(), {
               year: 'numeric',
               month: 'long',
               day: 'numeric',
@@ -378,7 +379,7 @@ export default function PrivacyPage() {
         <div className="mt-16 pt-8 border-t border-[#1E3A5F] text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[#FFCD00] hover:text-[#FFFFFF] transition-colors font-black text-xs uppercase tracking-widest"
+            className="inline-flex items-center gap-2 text-[#FFCD00] hover:text-[#FFFFFF] transition-colors font-black text-xs uppercase tracking-widest py-1"
           >
             ← Retour à l’accueil
           </Link>
@@ -387,7 +388,7 @@ export default function PrivacyPage() {
         {/* Copyright */}
         <div className="mt-8 text-center">
           <p className="text-[#FFFFFF]/40 text-xs font-bold">
-            © {new Date().getFullYear()} Abonnement IPTV. Tous droits réservés. Service IPTV en France 🇫🇷
+            © {new Date().getFullYear()} {BRAND}. Tous droits réservés. Service IPTV en France 🇫🇷
           </p>
         </div>
       </div>

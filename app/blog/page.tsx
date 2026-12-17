@@ -1,8 +1,9 @@
+import { formatDateFr } from '@/lib/date';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { blogPosts } from '@/lib/blog';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, selfAlternates, clampTitle } from '@/lib/seo';
 import {
   ArrowRight,
   Clock,
@@ -27,9 +28,6 @@ const POSTS_PER_PAGE = 6;
 // ---------------------------------------------------------------------------
 // FONCTIONS UTILITAIRES SEO
 // ---------------------------------------------------------------------------
-const clampTitle = (s: string, max = 60): string =>
-  s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
-
 const clampDescription = (s: string, max = 160): string =>
   s.length <= max ? s : s.slice(0, max - 3).trimEnd() + '...';
 
@@ -73,21 +71,12 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: PAGE_URL,
-    languages: {
-      'fr-FR': PAGE_URL,
-      'fr-BE': PAGE_URL,
-      'fr-CH': PAGE_URL,
-      'fr-CA': PAGE_URL,
-      'x-default': PAGE_URL,
-    },
-  },
+  alternates: selfAlternates(PAGE_URL),
   openGraph: {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     url: PAGE_URL,
-    siteName: 'Abonnement IPTV',
+    siteName: BRAND,
     locale: 'fr_FR',
     type: 'website',
     images: [
@@ -164,17 +153,7 @@ function getReadTime(post: any): string {
 }
 
 function formatDate(dateStr: string): string {
-  try {
-    const d = new Date(dateStr);
-    if (isNaN(d.getTime())) return dateStr;
-    return d.toLocaleDateString('fr-FR', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-    });
-  } catch {
-    return dateStr;
-  }
+  return formatDateFr(dateStr, { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 // ---------------------------------------------------------------------------

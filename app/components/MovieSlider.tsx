@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { useState, useMemo } from 'react';
+import { CONSTANTS } from '@/lib/seo';
 
 const MOVIES_COUNT = 16;
 const SERIES_COUNT = 16;
@@ -15,7 +16,7 @@ const MOVIE_ALTS = [
   'Thriller à suspense disponible à la demande sur Roku avec un service IPTV',
   'Film d’aventure familial à regarder sur Apple TV en streaming 4K',
   'Épopée fantastique en 4K sur Android TV avec abonnement IPTV',
-  'Comédie plébiscitée en streaming sur Abonné IPTV pour toute la famille',
+  `Comédie plébiscitée en streaming sur ${CONSTANTS.BRAND_NAME} pour toute la famille`,
   'Classique du cinéma remasterisé en Full HD à la demande sur Smart TV',
   'Succès international au box-office diffusé sur Smart TV en Ultra HD',
   'Première de super-héros dans la bibliothèque à la demande sur Firestick',
@@ -58,7 +59,7 @@ const SPORTS_ALTS = [
   'Rencontre de Top 14 en direct sur Android TV via IPTV',
   'Combat de boxe pour le titre en direct ce soir sur abonnement IPTV',
   'beIN Sports en direct en 4K sur Smart TV avec service IPTV',
-  'Tournoi de golf en direct sur Abonné IPTV en qualité HD',
+  `Tournoi de golf en direct sur ${CONSTANTS.BRAND_NAME} en qualité HD`,
   'Match de Ligue Europa en streaming en France via abonnement IPTV',
   'Événement PPV principal en 4K Ultra HD sur Firestick',
 ];
@@ -77,7 +78,7 @@ const DUPLICATE_SUFFIXES = [
   ' — sans engagement',
   ' — installation en 5 minutes',
   ' — assistance client 24/7',
-  ' — catalogue VOD Abonné IPTV',
+  ` — catalogue VOD ${CONSTANTS.BRAND_NAME}`,
   ' — nouveau titre ajouté',
   ' — bibliothèque IPTV premium',
   ' — streaming continu',
@@ -157,7 +158,6 @@ const InfiniteSlider = ({
         {infiniteItems.map((item, idx) => {
           const key = `${item.id}-${idx}`;
           const isFirstHalf = idx < items.length;
-          const isPriority = isFirstHalf && idx < 6;
           const isDuplicate = idx >= items.length;
 
           // Alt UNIQUE pour CHAQUE image (original ET doublon)
@@ -185,8 +185,7 @@ const InfiniteSlider = ({
                     width={208}
                     height={312}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading={isPriority ? 'eager' : 'lazy'}
-                    priority={isPriority}
+                    loading="lazy"
                     sizes="(max-width: 640px) 128px, (max-width: 768px) 160px, (max-width: 1024px) 192px, 208px"
                     onError={() =>
                       setFailedImages((prev) => ({ ...prev, [key]: true }))
@@ -206,7 +205,7 @@ const InfiniteSlider = ({
 
 export default function MovieSlider() {
   return (
-    <section className="w-full" aria-label="Aperçu du catalogue multimédia Abonné IPTV en France">
+    <section className="w-full" aria-label={`Aperçu du catalogue multimédia ${CONSTANTS.BRAND_NAME} en France`}>
       <div className="w-full py-12 sm:py-16 bg-[#EEEEEE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
           <div className="flex items-center gap-3">
@@ -227,7 +226,7 @@ export default function MovieSlider() {
           speed={45}
           fadeBgColor="#EEEEEE"
           cardBorderColor="rgba(0,85,164,0.4)"
-          label="l’abonnement IPTV Abonné IPTV"
+          label="l’abonnement IPTV"
         />
       </div>
 
@@ -251,7 +250,7 @@ export default function MovieSlider() {
           speed={40}
           fadeBgColor="#0A1B33"
           cardBorderColor="rgba(255,205,0,0.5)"
-          label="l’abonnement IPTV Abonné IPTV"
+          label="l’abonnement IPTV"
         />
       </div>
 

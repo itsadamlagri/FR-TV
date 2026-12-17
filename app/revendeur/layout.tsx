@@ -1,6 +1,6 @@
 // app/revendeur/layout.tsx
 import type { Metadata } from 'next';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, selfAlternates, clampTitle } from '@/lib/seo';
 
 // CONSTANTES SEO
 const SITE_URL = CONSTANTS.SITE_URL;
@@ -11,9 +11,6 @@ const PAGE_URL = `${SITE_URL}/revendeur`;
 // ---------------------------------------------------------------------------
 // FONCTIONS UTILITAIRES SEO — limites de caractères
 // ---------------------------------------------------------------------------
-const clampTitle = (s: string, max = 60): string =>
-  s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
-
 const clampDescription = (s: string, max = 158): string =>
   s.length <= max ? s : s.slice(0, max - 3).trimEnd() + '...';
 
@@ -55,21 +52,12 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  alternates: {
-    canonical: PAGE_URL,
-    languages: {
-      'fr-FR': PAGE_URL,
-      'fr-BE': PAGE_URL,
-      'fr-CH': PAGE_URL,
-      'fr-CA': PAGE_URL,
-      'x-default': PAGE_URL,
-    },
-  },
+  alternates: selfAlternates(PAGE_URL),
   openGraph: {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     url: PAGE_URL,
-    siteName: 'Abonnement IPTV',
+    siteName: BRAND,
     locale: CONSTANTS.LOCALE,
     type: 'website',
     images: [
@@ -291,7 +279,7 @@ export default function ResellerLayout({
   return (
     <div className="w-full overflow-x-hidden min-h-screen flex flex-col bg-[#0A1B33] text-[#FFFFFF]">
       <ResellerSchema />
-      <main className="flex-grow w-full">{children}</main>
+      <div className="flex-grow w-full">{children}</div>
     </div>
   );
 }

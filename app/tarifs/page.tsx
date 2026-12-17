@@ -155,7 +155,7 @@ export default function PricingPage() {
       {/* ==========================================================
           SECTION HERO
       ========================================================== */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 lg:pt-0">
         <div className="absolute inset-0 z-0">
           <Image
             src="/img/bg-2.webp"
@@ -274,7 +274,7 @@ export default function PricingPage() {
       {/* ==========================================================
           CARTES DE TARIFICATION PRINCIPALES
       ========================================================== */}
-      <div className="w-full relative z-20 bg-[#0A1B33] py-12" id="pricing-section">
+      <div className="w-full relative z-20 bg-[#0A1B33] py-12">
         <PricingSection />
       </div>
 
@@ -586,7 +586,7 @@ export default function PricingPage() {
                 Choisir ma formule
               </Link>
               <Link
-                href="/firestick-setup"
+                href="/installation"
                 className="w-full sm:w-auto text-center whitespace-nowrap px-8 py-4 rounded-full bg-[#0A1B33] text-[#FFFFFF] font-black uppercase tracking-widest text-sm transition-transform hover:scale-105 border-2 border-[#0A1B33]"
               >
                 Guide d’installation

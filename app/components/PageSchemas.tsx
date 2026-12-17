@@ -1,17 +1,14 @@
 // components/PageSchemas.tsx
 import React from 'react';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, MERCHANT_RETURN_POLICY } from '@/lib/seo';
+import { AGGREGATE_RATING } from '@/lib/reviews';
 
 const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
 
 export function ProductSchema() {
   const commonOfferDefaults = {
     validFrom: '2026-01-01',
-    hasMerchantReturnPolicy: {
-      '@type': 'MerchantReturnPolicy',
-      applicableCountry: 'FR',
-      returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
-    },
+    hasMerchantReturnPolicy: MERCHANT_RETURN_POLICY,
     shippingDetails: {
       '@type': 'OfferShippingDetails',
       shippingRate: {
@@ -63,13 +60,7 @@ export function ProductSchema() {
       '@type': 'Brand',
       name: CONSTANTS.BRAND_NAME,
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '1055',
-      bestRating: '5',
-      worstRating: '1',
-    },
+    aggregateRating: AGGREGATE_RATING,
     offers: [
       {
         '@type': 'Offer',
@@ -78,7 +69,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
+        url: `${SITE_URL}/tarifs`,
         ...commonOfferDefaults,
       },
       {
@@ -88,7 +79,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
+        url: `${SITE_URL}/tarifs`,
         ...commonOfferDefaults,
       },
       {
@@ -98,7 +89,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
+        url: `${SITE_URL}/tarifs`,
         ...commonOfferDefaults,
       },
       {
@@ -108,7 +99,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
+        url: `${SITE_URL}/tarifs`,
         ...commonOfferDefaults,
       },
       {
@@ -118,7 +109,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
+        url: `${SITE_URL}/tarifs`,
         ...commonOfferDefaults,
       },
       {
@@ -128,7 +119,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
+        url: `${SITE_URL}/tarifs`,
         ...commonOfferDefaults,
       },
       {
@@ -138,7 +129,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
+        url: `${SITE_URL}/tarifs`,
         ...commonOfferDefaults,
       },
       {
@@ -148,7 +139,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
+        url: `${SITE_URL}/tarifs`,
         ...commonOfferDefaults,
       },
       {
@@ -158,7 +149,7 @@ export function ProductSchema() {
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/pricing`,
+        url: `${SITE_URL}/tarifs`,
         ...commonOfferDefaults,
       },
     ],

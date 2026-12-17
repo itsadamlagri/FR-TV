@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, useEffect } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useInView } from 'framer-motion';
 import { CONSTANTS } from '@/lib/seo';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -473,43 +473,28 @@ function StepItem({ step, index, isLast }: { step: any; index: number; isLast: b
     <div ref={ref} className="relative">
       <div className="flex gap-4 md:gap-6">
         <div className="flex flex-col items-center shrink-0">
-          <motion.div
+          <div
             className={`w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center z-10 transition-all duration-500 ${
               isInView
                 ? 'bg-[#FFCD00] shadow-[0_0_25px_rgba(255,205,0,0.45)] scale-110'
                 : 'bg-[#FFCD00]/20'
             }`}
-            initial={{ scale: 0 }}
-            animate={{ scale: isInView ? 1 : 0 }}
-            transition={{ duration: 0.4, type: 'spring', delay: index * 0.08 }}
           >
             <span className={`text-xl md:text-2xl font-black transition-all duration-300 ${isInView ? 'text-[#0A1B33]' : 'text-[#FFCD00]'}`}>
               {step.number}
             </span>
-          </motion.div>
+          </div>
           {!isLast && (
-            <motion.div
-              className="relative w-0.5 flex-1 min-h-[60px] my-3"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: isInView ? 1 : 0 }}
-              transition={{ delay: index * 0.12 + 0.3 }}
-            >
-              <motion.div
-                className="absolute top-0 left-1/2 -translate-x-1/2 w-0.5 bg-gradient-to-b from-[#FFCD00] to-[#0055A4]"
-                initial={{ height: 0 }}
-                animate={{ height: isInView ? '100%' : 0 }}
-                transition={{ duration: 0.8, delay: index * 0.12 + 0.2 }}
+            <div className="relative w-0.5 flex-1 min-h-[60px] my-3">
+              <div
+                className={`absolute top-0 left-1/2 -translate-x-1/2 w-0.5 bg-gradient-to-b from-[#FFCD00] to-[#0055A4] transition-[height] duration-700 motion-reduce:transition-none ${isInView ? 'h-full' : 'h-0'}`}
+                style={{ transitionDelay: `${index * 0.12 + 0.2}s` }}
               />
-            </motion.div>
+            </div>
           )}
         </div>
 
-        <motion.div
-          className="flex-1 pb-10 md:pb-12"
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: isInView ? 1 : 0, x: isInView ? 0 : -30 }}
-          transition={{ duration: 0.5, delay: index * 0.08 }}
-        >
+        <FadeIn delay={index * 0.08} className="flex-1 pb-10 md:pb-12">
           <div className={`bg-[#FFFFFF] border-2 rounded-2xl p-5 md:p-6 transition-all duration-500 ${isInView ? 'border-[#0055A4] shadow-[0_10px_35px_rgba(0,85,164,0.18)]' : 'border-transparent'}`}>
             <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
               <div className="flex items-center gap-3">
@@ -594,11 +579,8 @@ function StepItem({ step, index, isLast }: { step: any; index: number; isLast: b
               </div>
             )}
 
-            {isInView && step.tip && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.2 }}
+            {step.tip && (
+              <div
                 className="p-3 rounded-xl bg-[#0055A4]/5 border border-[#0055A4]/25 flex gap-2.5"
               >
                 <div className="w-6 h-6 rounded-md bg-[#0055A4]/20 flex items-center justify-center shrink-0">
@@ -608,10 +590,10 @@ function StepItem({ step, index, isLast }: { step: any; index: number; isLast: b
                   <p className="text-[#0055A4] font-black text-[10px] uppercase tracking-wider">Astuce pro</p>
                   <p className="text-[#0A1B33]/75 text-xs font-medium mt-0.5">{step.tip}</p>
                 </div>
-              </motion.div>
+              </div>
             )}
           </div>
-        </motion.div>
+        </FadeIn>
       </div>
     </div>
   );
@@ -860,12 +842,8 @@ export default function SetupPage() {
         </div>
 
         {/* Carte de succès */}
-        <motion.div
+        <FadeIn
           className="text-center mt-12 p-6 sm:p-8 md:p-10 rounded-3xl bg-[#FFFFFF] border-4 border-[#FFCD00] shadow-2xl"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
         >
           <CheckCircle2 className="w-12 h-12 sm:w-14 sm:h-14 text-[#0055A4] mx-auto mb-4" />
           <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-[#0A1B33] uppercase tracking-tight mb-3">
@@ -882,7 +860,7 @@ export default function SetupPage() {
               Voir les formules
             </Link>
           </div>
-        </motion.div>
+        </FadeIn>
       </section>
 
       {/* ==========================================================

@@ -1,8 +1,10 @@
+import { formatDateFr } from '@/lib/date';
 import Link from 'next/link';
 import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
 import {
   reviews,
   REVIEW_STATS,
+  AGGREGATE_RATING,
   REVIEW_FAQS,
 } from '@/lib/reviews';
 import {
@@ -31,8 +33,8 @@ const PAGE_URL = `${SITE_URL}/avis`;
 const WHATSAPP_BASE = CONSTANTS.CONTACT.whatsappUrl || 'https://live-support.netlify.app';
 
 // Statistiques d’avis — chiffres France
-const RATING_VALUE = String(REVIEW_STATS?.averageRating ?? 4.9);
-const REVIEW_COUNT = String(REVIEW_STATS?.totalReviews ?? 1255);
+const RATING_VALUE = String(REVIEW_STATS.averageRating);
+const REVIEW_COUNT = String(REVIEW_STATS.totalReviews);
 const HAPPY_CUSTOMERS = String(REVIEW_STATS?.happyCustomers ?? '50 000');
 const RECOMMEND_PERCENT = String(REVIEW_STATS?.recommendPercent ?? 98);
 
@@ -151,13 +153,12 @@ const ReviewsPageSchema = () => {
         logo: {
           '@type': 'ImageObject',
           '@id': `${SITE_URL}/#logo`,
-          url: `${SITE_URL}/img/iptv-logo.webp`,
-          contentUrl: `${SITE_URL}/img/iptv-logo.webp`,
-          width: 512,
-          height: 512,
+          url: `${SITE_URL}/img/logo.png`,
+          contentUrl: `${SITE_URL}/img/logo.png`,
+          width: 500,
+          height: 500,
           caption: `Logo ${BRAND}`,
         },
-        email: CONSTANTS.CONTACT.email,
         telephone: CONSTANTS.CONTACT.phone,
         areaServed: 'FR',
         sameAs: Object.values(CONSTANTS.SOCIALS ?? {}),
@@ -179,7 +180,7 @@ const ReviewsPageSchema = () => {
         '@id': `${PAGE_URL}/#webpage`,
         url: PAGE_URL,
         name: `Avis et témoignages sur l’abonnement IPTV`,
-        description: `Avis vérifiés des clients français de ${BRAND}.`,
+        description: `Avis vérifiés des clients français d’${BRAND}.`,
         inLanguage: 'fr-FR',
         isPartOf: { '@id': websiteId },
         about: { '@id': orgId },
@@ -200,13 +201,7 @@ const ReviewsPageSchema = () => {
           '@id': `${SITE_URL}/#brand`,
           name: BRAND,
         },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: RATING_VALUE,
-          reviewCount: REVIEW_COUNT,
-          bestRating: '5',
-          worstRating: '1',
-        },
+        aggregateRating: AGGREGATE_RATING,
       },
 
       // Liste des avis
@@ -337,7 +332,7 @@ function ReviewCard({ review }: { review: (typeof reviews)[0] }) {
       <div className="flex items-center gap-2 mb-3">
         <StarRating rating={review.rating} size="sm" />
         <span className="text-[10px] font-black uppercase tracking-wider text-[#0A1B33]/50">
-          {new Date(review.date).toLocaleDateString('fr-FR', {
+          {formatDateFr(review.date, {
             month: 'short',
             year: 'numeric',
           })}

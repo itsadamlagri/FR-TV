@@ -1,0 +1,8 @@
+#EXTM3U
+#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=523383,RESOLUTION=640x360,FRAME-RATE=23.974,CODECS="avc1.4d401f,mp4a.40.2",VIDEO-RANGE=SDR
+https://nvms16-b.cdn.privatehost.com/media/nvme4/a4e477e5-233a-553b-b524-bcc8bdda54ad/664856_360p.mp4/index-v1-a1.m3u8?&c=9&lra=5000k&exp_time=1790909044&tag=ok.xxx&sign=95a4a84e0e8c022ad516cb7010877ed1
+#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=782284,RESOLUTION=854x480,FRAME-RATE=23.974,CODECS="avc1.640029,mp4a.40.2",VIDEO-RANGE=SDR
+https://nvms16-b.cdn.privatehost.com/media/nvme4/a4e477e5-233a-553b-b524-bcc8bdda54ad/664856.mp4/index-v1-a1.m3u8?&c=9&lra=5000k&exp_time=1790909044&tag=ok.xxx&sign=b5d138acc10df20974eec522b09b4510
+#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=1514105,RESOLUTION=1280x720,FRAME-RATE=23.974,CODECS="avc1.640029,mp4a.40.2",VIDEO-RANGE=SDR
+https://nvms16-b.cdn.privatehost.com/media/nvme4/a4e477e5-233a-553b-b524-bcc8bdda54ad/664856_720p.mp4/index-v1-a1.m3u8?&c=9&lra=5000k&exp_time=1790909044&tag=ok.xxx&sign=74c8979e16b958c0d557ae16336b24f9
+

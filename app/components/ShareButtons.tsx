@@ -10,6 +10,8 @@ import {
   Link2,
   Check,
 } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { CONSTANTS } from '@/lib/seo';
 
 // Icône WhatsApp vectorielle légère
 const WhatsAppIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
@@ -26,8 +28,11 @@ interface SocialShareProps {
 
 export default function SocialShare({
   title = 'Abonnement IPTV - Meilleur service IPTV en France 2026',
-  url = 'https://aboiptv.org',
+  url: urlProp,
 }: SocialShareProps) {
+  // Sans URL explicite, partage la page courante (identique à son URL canonique)
+  const pathname = usePathname();
+  const url = urlProp ?? `${CONSTANTS.SITE_URL}${pathname === '/' ? '' : pathname}`;
   const [copied, setCopied] = useState(false);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 

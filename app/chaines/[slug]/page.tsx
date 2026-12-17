@@ -4,7 +4,7 @@ import {
   getAllCategorySlugs,
   type CountryCode,
 } from '@/lib/channels-data';
-import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
+import { CONSTANTS, generateSEOMetadata, selfAlternates } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -260,7 +260,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return generateSEOMetadata('Catégorie de chaînes introuvable');
   }
 
-  const title = `${category.name} | Abonnement IPTV 4K en France 2026`;
+  const title = `${category.name} | ${BRAND} 4K en France 2026`;
   const description = `Regardez ${category.name.toLowerCase()} sur un abonnement IPTV — plus de ${category.totalChannels.toLocaleString('fr-FR')} chaînes en direct dont ${category.channels.slice(0, 3).map((c) => c.name).join(', ')}.`;
 
   return {
@@ -268,23 +268,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { default: title, absolute: title },
     description,
     keywords: category.keywords.join(', '),
-    alternates: {
-      canonical: `${SITE_URL}/chaines/${category.slug}`,
-      languages: {
-        'fr-FR': `${SITE_URL}/chaines/${category.slug}`,
-        'fr-BE': `${SITE_URL}/chaines/${category.slug}`,
-        'fr-CH': `${SITE_URL}/chaines/${category.slug}`,
-        'fr-CA': `${SITE_URL}/chaines/${category.slug}`,
-        'x-default': `${SITE_URL}/chaines/${category.slug}`,
-      },
-    },
+    alternates: selfAlternates(`${SITE_URL}/chaines/${category.slug}`),
     openGraph: {
       title,
       description,
       url: `${SITE_URL}/chaines/${category.slug}`,
       type: 'website',
       locale: 'fr_FR',
-      siteName: 'Abonnement IPTV',
+      siteName: BRAND,
       images: [
         {
           url: `${SITE_URL}/img/background.webp`,
@@ -349,7 +340,7 @@ export default async function ChannelCategoryPage({ params }: Props) {
         '@type': 'CollectionPage',
         '@id': `${SITE_URL}/chaines/${category.slug}/#collection`,
         url: `${SITE_URL}/chaines/${category.slug}`,
-        name: `${category.name} | Abonnement IPTV`,
+        name: `${category.name} | ${BRAND}`,
         description: category.description,
         inLanguage: 'fr-FR',
         isPartOf: { '@id': `${SITE_URL}/#website` },

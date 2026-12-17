@@ -1,6 +1,7 @@
 // app/blog/[slug]/page.tsx
+import { formatDateFr } from '@/lib/date';
 import { blogPosts } from '@/lib/blog';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, selfAlternates, clampTitle } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -27,9 +28,6 @@ type Props = { params: Promise<{ slug: string }> };
 const SITE_URL = CONSTANTS.SITE_URL;
 const BRAND = CONSTANTS.BRAND_NAME;
 const LANGUAGE = CONSTANTS.LANGUAGE || 'fr-FR';
-
-const clampTitle = (s: string, max = 60): string =>
-  s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
 
 const clampDescription = (s: string, max = 160): string =>
   s.length <= max ? s : s.slice(0, max - 3).trimEnd() + '...';
@@ -62,21 +60,13 @@ function getReadTime(post: any): number {
 }
 
 function formatDate(dateStr: string): string {
-  try {
-    const d = new Date(dateStr);
-    if (isNaN(d.getTime())) return dateStr;
-    return d.toLocaleDateString('fr-FR', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    });
-  } catch {
-    return dateStr;
-  }
+  return formatDateFr(dateStr, { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 function sanitizeContent(html: string): string {
   return html
+    // Les images du corps d’article sont sous la ligne de flottaison : chargement différé
+    .replace(/<img (?![^>]*\bloading=)/gi, '<img loading="lazy" decoding="async" ')
     .replace(/<h1(\s[^>]*)?>/gi, '<h2$1>')
     .replace(/<\/h1>/gi, '<\/h2>')
     .replace(/<h2([^>]*)>(.*?faq.*?)<\/h2>/gi, '<h2 id="faq-section"$1>$2</h2>');
@@ -227,21 +217,12 @@ export async function generateMetadata({ params }: Props) {
     authors: [{ name: post.author }],
     creator: post.author,
     publisher: BRAND,
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        'fr-FR': canonicalUrl,
-        'fr-BE': canonicalUrl,
-        'fr-CH': canonicalUrl,
-        'fr-CA': canonicalUrl,
-        'x-default': canonicalUrl,
-      },
-    },
+    alternates: selfAlternates(canonicalUrl),
     openGraph: {
       title: shortTitle,
       description,
       url: canonicalUrl,
-      siteName: 'Abonnement IPTV',
+      siteName: BRAND,
       locale: CONSTANTS.LOCALE,
       type: 'article',
       publishedTime: post.date,
@@ -746,7 +727,7 @@ export default async function BlogPostPage({ params }: Props) {
             </span>
           </div>
           <p className="text-center text-slate-500 text-xs mt-8 font-bold">
-            © 2026 Abonnement IPTV. Tous droits réservés. Service IPTV en France 🇫🇷
+            © 2026 {BRAND}. Tous droits réservés. Service IPTV en France 🇫🇷
           </p>
         </div>
       </div>
